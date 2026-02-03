@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Cumple 💙</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #b1dcee, #b2dcf0);
+      color: #191861;
+      text-align: center;
+    }
+
+    .section {
+      display: none;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    input {
+      padding: 12px;
+      font-size: 18px;
+      border-radius: 15px;
+      border: none;
+      text-align: center;
+      width: 120px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: #011b38;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #f47dff;
+    }
+
+    /* CARTA */
+    .card {
+      position: relative;
+      background: white;
+      border-radius: 25px;
+      padding: 45px 25px;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .corner-photo {
+      position: absolute;
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .corner-left {
+      top: 10px;
+      left: 10px;
+    }
+
+    .corner-right {
+      top: 10px;
+      right: 10px;
+    }
+
+    /* FOTO DE RECUERDO (ARREGLADA 😤) */
+    .full-photo {
+      width: 100%;
+      max-width: 2000px;
+      max-height: 75vh;
+      object-fit: contain; /* 🔥 NO RECORTA */
+      border-radius: 20px;
+      margin: auto;
+      display: block;
+      background: none; /* ❌ SIN BLANCOS */
+    }
+
+    /* REGALO */
+    .gift img {
+      width: 220px;
+      margin-top: 25px;
+    }
+
+    iframe {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎵 MÚSICA -->
+<iframe id="music"
+  src="https://www.youtube.com/embed/KEI4qSrkPAs?loop=1&playlist=KEI4qSrkPAs"
+  allow="autoplay">
+</iframe>
+
+<!-- 🔒 CONTRASEÑA -->
+<div class="section active" id="login">
+  <h1>🔒 Ingresa la contraseña</h1>
+  <p>Pista: tu edad 😉</p>
+  <p>🔊 Sube el volumen</p>
+  <input type="password" id="password" placeholder="••">
+  <br>
+  <button onclick="checkPassword()">Entrar 💙</button>
+</div>
+
+<!-- 💌 CARTA -->
+<div class="section" id="letter">
+  <div class="card">
+    <img src="el1.jpg" class="corner-photo corner-left">
+    <img src="el2.jpg" class="corner-photo corner-right">
+
+    <h2>🎉 Feliz Cumpleaños 🎉</h2>
+    <p>
+      Espero que este día esté lleno de cosas bonitas 💙<br><br>
+      Gracias por cada momento, cada risa y cada recuerdo.
+      Ojalá este nuevo año te regale paz, alegría
+      y muchas razones para sonreír 😌✨
+    </p>
+
+    <button onclick="nextSection('photos')">Siguiente ➡️</button>
+  </div>
+</div>
+
+<!-- 📸 FOTO DE RECUERDO -->
+<div class="section" id="photos">
+  <img src="recuerdo.jpg" class="full-photo">
+  <button onclick="nextSection('gift')">Última sorpresa 🎁</button>
+</div>
+
+<!-- 🎁 REGALO -->
+<div class="section" id="gift">
+  <h2>🎁 Toca el regalo</h2>
+  <button onclick="showGift()">Abrir 💙</button>
+  <div class="gift" id="giftImg" style="display:none;">
+    <img src="cinnamonroll.png">
+    <p>Con cariño 💙</p>
+  </div>
+</div>
+
+<script>
+  function checkPassword() {
+    const pass = document.getElementById("password").value;
+    if (pass === "22") {
+      document.getElementById("music").src += "&autoplay=1";
+      nextSection("letter");
+    } else {
+      alert("JAJAJA no 😜 intenta otra vez");
+    }
+  }
+
+  function nextSection(id) {
+    document.querySelectorAll(".section").forEach(sec => {
+      sec.classList.remove("active");
+    });
+    document.getElementById(id).classList.add("active");
+  }
+
+  function showGift() {
+    document.getElementById("giftImg").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
+
+
+
+
+
